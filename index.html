@@ -286,7 +286,7 @@ function viewStart(stationAfter){
    <p>יש לכם <b>75 דקות</b> עד שהשמן נגמר. ⏳</p>
    <input class="in" id="team" placeholder="שם הקבוצה שלכם" maxlength="24">
    <button class="btn" id="go">🔥 מתחילים!</button></div>`;
-  $("#go").onclick=()=>{const t=$("#team").value.trim();if(!t){$("#team").classList.add("shake");setTimeout(()=>$("#team").classList.remove("shake"),400);return}
+  $("#go").onclick=()=>{const t=$("#team").value.trim();if(!t){$("#team").classList.add("shake");setTimeout(()=>$("#team")?.classList.remove("shake"),400);return}
     newGame(t);win();hud();tick();stationAfter?viewStation(byId[stationAfter]):viewHome()};
 }
 function viewHome(){
@@ -321,7 +321,7 @@ function viewStation(st){
     const ok= v===GUARD_PIN || st.answers.some(a=>norm(a)===v);
     if(ok){S.solved[st.id]=Date.now();S.last=st.id;save();win();confetti();hud();viewReward(st,true)}
     else{fail();$("#msg").className="msg bad";$("#msg").textContent=FAILS[Math.random()*FAILS.length|0];
-      $("#ans").classList.add("shake");setTimeout(()=>$("#ans").classList.remove("shake"),400)}
+      $("#ans").classList.add("shake");setTimeout(()=>$("#ans")?.classList.remove("shake"),400)}
   };
   $("#check").onclick=check;$("#ans").onkeydown=e=>{if(e.key==="Enter")check()};
   const h=$("#hint");if(h)h.onclick=()=>{if(S.hints<=0){h.textContent="אין יותר רמזים 😬";return}
@@ -376,7 +376,7 @@ function viewAdmin(){
    <p>המילים הסודיות של השומרים:<br>${STATIONS.filter(s=>s.type==="guard").map(s=>`${s.emoji} ${s.name}: <b>${s.answers[0]}</b>`).join("<br>")}</p>
    <div class="qrgrid" id="qg"></div>
    <button class="btn ghost" onclick="if(confirm('לאפס את המשחק במכשיר הזה?')){localStorage.removeItem(KEY);location.href=location.pathname}">↺ איפוס המשחק במכשיר הזה</button></div>`;
-  const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js";
+  const s=document.createElement("script");s.src="qrcode.js";
   s.onload=()=>{$("#qg").innerHTML=items.map(it=>{const q=qrcode(0,"M");q.addData(it.url);q.make();
     return `<div class="qritem">${it.name}${q.createSvgTag({scalable:true,margin:2})}<a href="${it.url}">${it.url}</a></div>`}).join("")};
   document.head.appendChild(s);
