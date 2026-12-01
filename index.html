@@ -297,7 +297,8 @@ function viewHome(){
    <h2>${n===0?"יוצאים לדרך!":`הדלקתם ${n} מתוך 8`}</h2>
    <p style="text-align:center">חפשו בבניין את שלטי התחנות וסרקו את קוד ה-QR עם המצלמה.</p>
    ${n===0?`<p class="small">את החידה לתחנה הראשונה תקבלו מהמדריך</p>`:""}
-   ${lastRiddle()}</div>`;
+   ${lastRiddle()}
+   <button class="btn ghost" style="margin-top:22px;font-size:14px;opacity:.75" onclick="resetGame()">🔄 משחק חדש / החלפת קבוצה</button></div>`;
 }
 function lastRiddle(){
   if(!S.last) return "";
@@ -366,7 +367,8 @@ function viewFinal(){
    <h2>הצלחתם, מכבים!</h2>
    <p style="text-align:center">רוצו ל<b>שומר הפך</b> וצעקו את מילת הקוד בקול, <b>כל הקבוצה ביחד</b>! 📣</p>
    <div class="riddle">שלב אחרון לפתיחת הארגז 🔐<br>כמה ימים דלק השמן?<br>באיזה תאריך בכסלו מתחילה חנוכה?<br>כתבו את שני המספרים זה אחרי זה.</div>
-   <p class="small" style="margin-top:12px">קבוצת ${esc(S.team)} · ${mins} דקות · ${3-S.hints} רמזים</p></div>`;
+   <p class="small" style="margin-top:12px">קבוצת ${esc(S.team)} · ${mins} דקות · ${3-S.hints} רמזים</p>
+   <button class="btn ghost" style="margin-top:18px;font-size:14px;opacity:.75" onclick="resetGame()">🔄 משחק חדש</button></div>`;
 }
 function viewAdmin(){
   const base=location.origin+location.pathname;
@@ -380,13 +382,14 @@ function viewAdmin(){
    <a class="btn ghost" style="text-decoration:none" href="?final" onclick="ensureDemo()">🏆 מסך הסיום</a>
    <h3 style="color:var(--gold2);margin-top:14px">קודי QR</h3>
    <div class="qrgrid" id="qg"></div>
-   <button class="btn ghost" onclick="if(confirm('לאפס את המשחק במכשיר הזה?')){localStorage.removeItem(KEY);location.href=location.pathname}">↺ איפוס המשחק במכשיר הזה</button></div>`;
+   <button class="btn ghost" onclick="resetGame()">↺ איפוס המשחק במכשיר הזה</button></div>`;
   const s=document.createElement("script");s.src="qrcode.js";
   s.onload=()=>{$("#qg").innerHTML=items.map(it=>{const q=qrcode(0,"M");q.addData(it.url);q.make();
     return `<div class="qritem">${it.name}${q.createSvgTag({scalable:true,margin:2})}<a href="${it.url}">${it.url}</a></div>`}).join("")};
   document.head.appendChild(s);
 }
 
+function resetGame(){if(confirm("להתחיל משחק חדש? הקבוצה הנוכחית וההתקדמות שלה יימחקו מהטלפון הזה.")){try{localStorage.removeItem(KEY)}catch(e){}S=null;location.href=location.pathname}}
 function ensureDemo(){if(!S){newGame("מדריכים 🧭")}}
 function fmt(t){return `${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`}
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
