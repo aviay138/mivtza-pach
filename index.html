@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1238">
+<title>מבצע פך השמן 🕎</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0a1238; --night2:#141f55; --ink:#fff7e6;
+  --gold:#f2c14e; --gold2:#ffdf8a; --copper:#d9773a; --turq:#38d6c8; --pink:#ff7aa8;
+  --card:rgba(17,27,78,.82);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--night);color:var(--ink);font-family:Rubik,system-ui,sans-serif}
+body{
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #2b2f8f55, transparent 60%),
+    radial-gradient(800px 500px at 100% 100%, #38d6c822, transparent 60%),
+    radial-gradient(700px 500px at 0% 80%, #d9773a22, transparent 60%),
+    var(--night);
+  overflow-x:hidden;
+}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:14px 14px 150px}
+
+/* Bezalel ornament band */
+.band{height:14px;margin:10px 0;border-radius:7px;
+  background:
+   radial-gradient(circle at 7px 7px, var(--gold) 3px, transparent 3.5px) 0 0/28px 14px,
+   linear-gradient(90deg, transparent 0 9px, var(--turq) 9px 19px, transparent 19px) 0 0/28px 14px,
+   linear-gradient(var(--night2),var(--night2));
+  box-shadow:0 0 0 2px var(--copper) inset, 0 0 18px #f2c14e33;
+}
+h1,h2,h3,.suez{font-family:"Suez One",serif;font-weight:400;margin:0}
+.title{font-size:42px;text-align:center;line-height:1.05;
+  background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--copper));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px #f2c14e66)}
+.sub{text-align:center;color:#bfe9e5;margin:4px 0 0;font-weight:500;letter-spacing:.5px}
+
+/* framed card with ornamental corners */
+.card{position:relative;background:var(--card);border-radius:22px;padding:22px 18px;margin:16px 0;
+  border:2px solid #f2c14e88;box-shadow:0 0 0 6px #0a123899, 0 0 0 8px #d9773a66, 0 12px 40px #0008, inset 0 0 40px #38d6c814;
+  backdrop-filter:blur(6px)}
+.card::before,.card::after{content:"✦";position:absolute;top:-14px;font-size:22px;color:var(--gold);
+  text-shadow:0 0 10px var(--gold);background:var(--night);padding:0 6px;border-radius:50%}
+.card::before{right:18px}.card::after{left:18px}
+.card h2{font-size:28px;color:var(--gold2);margin-bottom:6px;text-align:center}
+.card p{font-size:18px;line-height:1.6;margin:8px 0}
+.kicker{display:block;text-align:center;font-size:14px;color:var(--turq);letter-spacing:2px;font-weight:700}
+.emoji{font-size:64px;text-align:center;display:block;filter:drop-shadow(0 0 16px #f2c14e88);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+
+.cipher{font-family:"Suez One";font-size:34px;text-align:center;letter-spacing:4px;color:var(--turq);
+  background:#06102e;border:2px dashed var(--turq);border-radius:14px;padding:12px;margin:12px 0;text-shadow:0 0 12px #38d6c8}
+ol.steps{padding-inline-start:22px;font-size:18px;line-height:1.6}
+
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;margin-top:12px;font:800 20px Rubik;cursor:pointer;
+  color:#2a1300;background:linear-gradient(180deg,var(--gold2),var(--gold) 50%,var(--copper));
+  box-shadow:0 6px 0 #8a4318,0 10px 24px #f2c14e44;transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #8a4318}
+.btn.ghost{background:transparent;color:var(--turq);border:2px solid var(--turq);box-shadow:none;font-size:17px;padding:12px}
+.btn.pink{background:linear-gradient(180deg,#ffb3cb,var(--pink));box-shadow:0 6px 0 #a83b62}
+input.in{width:100%;font:700 22px Rubik;text-align:center;padding:14px;border-radius:14px;border:2px solid var(--gold);
+  background:#06102e;color:var(--ink);outline:none}
+input.in:focus{box-shadow:0 0 0 4px #f2c14e44}
+.msg{text-align:center;font-weight:700;min-height:26px;margin-top:8px}
+.bad{color:var(--pink)} .good{color:var(--turq)}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(8px)}50%{transform:translateX(-8px)}75%{transform:translateX(5px)}}
+
+/* HUD */
+.hud{position:fixed;bottom:0;left:0;right:0;z-index:5;background:linear-gradient(0deg,#060b26 70%,transparent);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.hudin{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px;
+  background:#101a4ee6;border:2px solid #f2c14e77;border-radius:18px;padding:8px 12px;box-shadow:0 0 24px #38d6c833}
+.timer{font:800 24px Rubik;color:var(--gold2);min-width:78px;text-align:center;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--pink);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.5}}
+.jars{display:flex;gap:6px;flex:1;justify-content:center}
+.jar{width:30px;height:38px;border-radius:10px 10px 12px 12px;border:2px solid #f2c14e66;display:grid;place-items:center;
+  font:400 18px "Suez One";color:#ffffff33;background:#06102e}
+.jar.on{background:radial-gradient(circle at 50% 35%,var(--gold2),var(--copper));color:#2a1300;border-color:var(--gold2);box-shadow:0 0 12px var(--gold)}
+.hints{font-weight:800;color:var(--turq);font-size:15px;white-space:nowrap}
+
+/* menorah */
+.menorah{display:block;margin:0 auto;width:100%;max-width:340px}
+.flame{transform-origin:center bottom;animation:flick 1.2s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(.9,1.12) skewX(3deg)}}
+
+/* reward */
+.big-letter{font:400 120px "Suez One";text-align:center;line-height:1;margin:6px 0;
+  background:linear-gradient(180deg,#fff,var(--gold2) 40%,var(--copper));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 24px var(--gold));animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.2) rotate(-20deg);opacity:0}}
+.riddle{font-family:"Suez One";font-size:22px;text-align:center;color:var(--turq);line-height:1.5;background:#06102e;border-radius:14px;padding:14px;border:1px solid #38d6c855}
+.tiles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.tile{width:54px;height:64px;border-radius:14px;display:grid;place-items:center;font:400 32px "Suez One";cursor:pointer;
+  background:radial-gradient(circle at 50% 30%,var(--gold2),var(--copper));color:#2a1300;box-shadow:0 5px 0 #8a4318;position:relative}
+.tile small{position:absolute;top:2px;right:6px;font:800 12px Rubik}
+.tile.used{opacity:.25;pointer-events:none}
+.slot{width:54px;height:64px;border-radius:14px;border:2px dashed var(--gold);display:grid;place-items:center;font:400 32px "Suez One";color:var(--gold2)}
+.timerbox{font:800 54px Rubik;text-align:center;color:var(--gold2);font-variant-numeric:tabular-nums}
+.small{font-size:14px;opacity:.75;text-align:center}
+.hintbox{background:#38d6c81a;border-right:4px solid var(--turq);padding:10px 12px;border-radius:10px;font-size:17px;margin-top:10px}
+/* admin */
+.qrgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qritem{background:#fff;color:#111;border-radius:14px;padding:10px;text-align:center;font-weight:700}
+.qritem svg{width:100%;height:auto}
+.qritem a{color:#333;font-size:11px;word-break:break-all;font-weight:400}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <div class="title">מבצע<br>פך השמן</div>
+  <div class="sub">✦ חדר בריחה של חנוכה ✦</div>
+  <div class="band"></div>
+  <main id="app"></main>
+</div>
+<div class="hud" id="hud" hidden>
+  <div class="hudin">
+    <div class="timer" id="timer">60:00</div>
+    <div class="jars" id="jars"></div>
+    <div class="hints" id="hintsLeft">💡3</div>
+  </div>
+</div>
+
+<script>
+/* ======== DATA ======== */
+const GUARD_PIN = "2512";          // קוד שומרי התחנות
+const GAME_MIN = 60;
+const WORD = "חנוכיה";
+const STATIONS = [
+ {id:"sviv", name:"תחנת הסביבון", emoji:"🌀", letter:"ח", pos:1, type:"answer",
+  title:"הצופן האבוד",
+  html:`<p>מצאנו בתחנה <b>דף מוצפן</b> של היוונים. ידוע לנו רק ש-<b>א</b> הופכת ל-<b>ת</b>, ו-<b>ב</b> הופכת ל-<b>ש</b>.</p>
+        <ol class="steps"><li>גלו את החוק שמאחורי הצופן והשלימו את פס המפתח בדף.</li>
+        <li>חלקו ביניכם את המילים: כל אחד מפענח מילה אחת.</li>
+        <li>המסר המפוענח הוא שאלה. כתבו כאן את <b>התשובה</b> לשאלה.</li></ol>`,
+  answers:["יהודה","יהודה המכבי","יהודה המכבים"],
+  hint:"האלף-בית מתהפך: האות הראשונה מתחלפת באחרונה, השנייה בלפני-אחרונה… ג↔ר, ד↔ק.",
+  riddle:"אני מסתובב על רגל אחת, ועל הצדדים שלי כתוב נ, ג, ה, פ."},
+ {id:"pach", name:"תחנת הפך", emoji:"🏺", letter:"נ", pos:2, type:"answer",
+  title:"יומן ההדלקות",
+  html:`<p>ארבעה ילדים הדליקו נרות בארבעה לילות, וכל אחד בצבע אחר. הדף בתחנה מכיל <b>5 רמזים</b> וטבלת חקירה.</p>
+        <ol class="steps"><li>קראו את הרמזים בקול, אחד אחרי השני.</li>
+        <li>סמנו בטבלה ✔ למה שבטוח, ו-✘ למה שבלתי אפשרי.</li>
+        <li>כתבו כאן: <b>מי הדליק את הנר האדום?</b></li></ol>`,
+  answers:["רון"],
+  hint:"התחילו מהלילות: טל ראשון, גיל אחרון. רמז 2 אומר מה הודלק בלילה השני.",
+  riddle:"קטן ופשוט, אבל הספקתי לשמונה ימים."},
+ {id:"pil", name:"תחנת הפיל", emoji:"🐘", letter:"ו", pos:3, type:"answer",
+  title:"הכתב הנעלם",
+  html:`<p>אלעזר החשמונאי השאיר בחדר מסר שאיש אינו רואה. רק <b style="color:#c9a0ff">אור סגול</b> יחשוף אותו.</p>
+        <ol class="steps"><li>קחו את הפנס הסגול וסרקו את החדר: קירות, רהיטים ומתחת לשולחנות.</li>
+        <li>המסר מפוצל ל-<b>3 חלקים</b>. מצאו את כולם וחברו אותם לשאלה אחת.</li>
+        <li>פתרו וכתבו כאן את התשובה.</li></ol>`,
+  answers:["44","ארבעים וארבע","ארבעים וארבעה"],
+  hint:"סופרים: 1+2+3…+8 נרות, ולא שוכחים את השמש שנדלק בכל ערב!",
+  riddle:"הייתי הנשק הענק של היוונים, ואלעזר החשמונאי נלחם בי."},
+ {id:"sufg", name:"תחנת הסופגנייה", emoji:"🍩", letter:"כ", pos:4, type:"answer",
+  title:"מי גנב את הסופגנייה?",
+  html:`<p>מישהו גנב את הסופגנייה של הכהן הגדול! 🕵️ על השולחן יש דף עם <b>6 חשודים</b> ו-<b>4 כרטיסי עדות</b>.</p>
+        <ol class="steps"><li>כל אחד מכם לוקח כרטיס עדות אחד. <b>אסור להראות אותו</b>, מותר רק להקריא.</li>
+        <li>יחד, פסלו חשודים עד שנשאר רק אחד.</li>
+        <li>כתבו כאן את שם הגנב.</li></ol>`,
+  answers:["אורי"],
+  hint:"כל עדות לבדה לא מספיקה. עברו על החשודים אחד-אחד ומחקו את מי שלא מתאים לכל ארבע העדויות.",
+  riddle:"עגולה, מתוקה וממולאת. אוכלים אותי בעיקר בחנוכה."},
+ {id:"herev", name:"תחנת החרב", emoji:"⚔️", letter:"י", pos:5, type:"answer",
+  title:"המראה המכושפת",
+  html:`<p>יהודה המכבי כתב חידה <b>בכתב הפוך</b>, כדי שהיוונים לא יוכלו לקרוא אותה.</p>
+        <ol class="steps"><li>מצאו את הדף ואת המראה בתחנה.</li>
+        <li>קראו את החידה במראה. אחד מקריא, וכולם חושבים.</li>
+        <li>כתבו כאן את התשובה.</li></ol>`,
+  answers:["פך השמן","פך","פך שמן","השמן","פך של שמן"],
+  hint:"זה משהו קטן שנמצא בבית המקדש, והנס של חנוכה קרה בזכותו.",
+  riddle:"יהודה המכבי לא יצא בלעדיי לקרב."},
+ {id:"ner", name:"תחנת הנר", emoji:"🕯️", letter:"ה", pos:6, type:"answer",
+  title:"התמונה השבורה",
+  html:`<p>תמונה עתיקה מבית המקדש נקרעה ל<b>חתיכות</b>, והן מפוזרות בתחנה.</p>
+        <ol class="steps"><li>מצאו את כל החלקים והרכיבו את התמונה.</li>
+        <li>בתמונה מסתתרת שאלה. התבוננו היטב בפרטים.</li>
+        <li>כתבו כאן את התשובה במספר.</li></ol>`,
+  answers:["5","חמש","חמישה","חמישי","הלילה החמישי","לילה חמישי","הנר החמישי"],
+  hint:"ספרו רק את הנרות הדולקים, אבל זכרו שהשמש הוא לא נר של לילה!",
+  riddle:"אני נמס כשאני מאיר, ובחנוכה מדליקים אותי כל ערב."}
+];
+const byId = Object.fromEntries(STATIONS.map(s=>[s.id,s]));
+const nextOf = id => STATIONS[(STATIONS.findIndex(s=>s.id===id)+1)%STATIONS.length];
+
+/* ======== STATE ======== */
+const KEY="pach-v1";
+let S = load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function newGame(team){S={team,start:Date.now(),solved:{},hints:3,hintSeen:{},done:false};save()}
+
+const norm = s => (s||"").replace(/[ךםןףץ]/g,c=>({"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"}[c])).replace(/[^א-ת0-9]/g,"");
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const params = new URLSearchParams(location.search);
+
+/* ======== SOUND ======== */
+let ac;
+function tone(freqs,dur=.12,type="triangle"){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  freqs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+    const t=ac.currentTime+i*dur;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur*1.8);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur*2)})}catch(e){}
+}
+const win = ()=>tone([523,659,784,1047,1319],.11);
+const fail= ()=>tone([220,180],.15,"sawtooth");
+
+/* ======== MENORAH SVG ======== */
+function menorah(lit){ // lit: number of candles 0-8 (+ shamash always)
+  const xs=[310,278,246,214,126,94,62,30], sh=170; // candles fill from the right
+  let c="";
+  const cand=(x,y,h,on,i)=>`<rect x="${x-6}" y="${y}" width="12" height="${h}" rx="4" fill="${on?'#fff3d0':'#3a4680'}"/>`+
+    (on?`<g class="flame" style="animation-delay:${i*0.13}s"><ellipse cx="${x}" cy="${y-12}" rx="9" ry="15" fill="#ffb347" opacity=".35"/><path d="M${x} ${y-24} C${x+9} ${y-10} ${x+6} ${y-2} ${x} ${y-2} C${x-6} ${y-2} ${x-9} ${y-10} ${x} ${y-24}Z" fill="url(#fl)"/></g>`:"");
+  xs.forEach((x,i)=>c+=cand(x,72,26,i<lit,i));
+  c+=cand(sh,44,54,true,9);
+  return `<svg class="menorah" viewBox="0 0 340 170"><defs>
+   <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffc23d"/><stop offset="1" stop-color="#ff6a2b"/></linearGradient>
+   <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdf8a"/><stop offset="1" stop-color="#d9773a"/></linearGradient></defs>
+   <path d="M18 100 H322" stroke="url(#gd)" stroke-width="8" stroke-linecap="round"/>
+   ${xs.map(x=>`<circle cx="${x}" cy="100" r="7" fill="url(#gd)"/>`).join("")}
+   <path d="M170 100 V140 M130 160 Q170 132 210 160 Z" stroke="url(#gd)" stroke-width="8" fill="url(#gd)" stroke-linejoin="round"/>
+   <path d="M150 100 Q170 118 190 100" stroke="#38d6c8" stroke-width="3" fill="none"/>
+   <circle cx="170" cy="100" r="9" fill="#38d6c8"/>${c}</svg>`;
+}
+
+/* ======== HUD ======== */
+function hud(){
+  if(!S){$("#hud").hidden=true;return}
+  $("#hud").hidden=false;
+  $("#jars").innerHTML=STATIONS.map(s=>`<div class="jar ${S.solved[s.id]?'on':''}">${S.solved[s.id]?s.letter:'?'}</div>`).join("");
+  $("#hintsLeft").textContent="💡"+S.hints;
+}
+function tick(){
+  if(!S) return;
+  const left=Math.max(0,GAME_MIN*60*1000-(Date.now()-S.start));
+  const m=Math.floor(left/60000),s=Math.floor(left/1000)%60;
+  const el=$("#timer");el.textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  el.classList.toggle("low",left<5*60000);
+  if(left===0) el.textContent="🕯️ כבתה";
+}
+setInterval(tick,1000);
+
+/* ======== VIEWS ======== */
+function viewStart(stationAfter){
+  app.innerHTML=`<div class="card"><span class="kicker">✦ שידור דחוף ✦</span>
+   ${menorah(0)}
+   <p>היוונים פלשו לבניין וטימאו את כל השמן. נשאר רק <b>פך אחד</b>, והוא מוחבא כאן!</p>
+   <p>אספו <b>6 אותיות סודיות</b> מ-6 תחנות. כל תחנה היא משימה, וכל משימה מדליקה נר.</p>
+   <p>יש לכם <b>60 דקות</b> עד שהמנורה כבה. ⏳</p>
+   <input class="in" id="team" placeholder="שם הקבוצה שלכם" maxlength="24">
+   <button class="btn" id="go">🔥 מתחילים!</button></div>`;
+  $("#go").onclick=()=>{const t=$("#team").value.trim();if(!t){$("#team").classList.add("shake");setTimeout(()=>$("#team").classList.remove("shake"),400);return}
+    newGame(t);win();hud();tick();stationAfter?viewStation(byId[stationAfter]):viewHome()};
+}
+function viewHome(){
+  const n=Object.keys(S.solved).length;
+  if(n===STATIONS.length) return viewArrange();
+  app.innerHTML=`<div class="card"><span class="kicker">קבוצת ${esc(S.team)}</span>
+   ${menorah(n)}
+   <h2>${n===0?"יוצאים לדרך!":`הדלקתם ${n} מתוך 6`}</h2>
+   <p style="text-align:center">חפשו בבניין את שלטי התחנות וסרקו את קוד ה-QR עם המצלמה.</p>
+   ${n===0?`<p class="small">את החידה לתחנה הראשונה תקבלו מהמדריך</p>`:""}
+   ${lastRiddle()}</div>`;
+}
+function lastRiddle(){
+  if(!S.last) return "";
+  const nx=nextOf(S.last);
+  return S.solved[nx.id]?"":`<p class="small">החידה האחרונה שלכם:</p><div class="riddle">${nx.riddle}</div>`;
+}
+function viewStation(st){
+  if(!st) return viewHome();
+  if(S.solved[st.id]) return viewReward(st,false);
+  const isGuard=st.type==="guard";
+  app.innerHTML=`<div class="card"><span class="kicker">${st.name}</span>
+   <span class="emoji">${st.emoji}</span><h2>${st.title}</h2>${st.html}
+   ${st.timer?`<div class="timerbox" id="ct">${fmt(st.timer)}</div><button class="btn pink" id="ctgo">⏱️ הפעילו שעון</button>`:""}
+   <div style="margin-top:14px"><input class="in" id="ans" ${isGuard?'inputmode="numeric" type="password"':''} placeholder="${isGuard?'🔒 קוד שומר התחנה':'✍️ התשובה שלכם'}">
+   <button class="btn" id="check">${isGuard?'אישור השומר':'בדיקה'}</button>
+   <div class="msg" id="msg"></div></div>
+   ${S.hintSeen[st.id]?`<div class="hintbox">💡 ${st.hint}</div>`:`<button class="btn ghost" id="hint">💡 צריכים רמז? (נשארו ${S.hints})</button>`}
+   <button class="btn ghost" onclick="go()">🏠 למסך הקבוצה</button></div>`;
+  const check=()=>{
+    const v=norm($("#ans").value);
+    const ok= v===GUARD_PIN || (!isGuard && st.answers.some(a=>norm(a)===v));
+    if(ok){S.solved[st.id]=Date.now();S.last=st.id;save();win();confetti();hud();viewReward(st,true)}
+    else{fail();$("#msg").className="msg bad";$("#msg").textContent=isGuard?"קוד שגוי 🔒":"לא בדיוק… נסו שוב! 🤔";
+      $("#ans").classList.add("shake");setTimeout(()=>$("#ans").classList.remove("shake"),400)}
+  };
+  $("#check").onclick=check;$("#ans").onkeydown=e=>{if(e.key==="Enter")check()};
+  const h=$("#hint");if(h)h.onclick=()=>{if(S.hints<=0){h.textContent="אין יותר רמזים 😬";return}
+    S.hints--;S.hintSeen[st.id]=1;save();hud();viewStation(st)};
+  const cg=$("#ctgo");if(cg){let t=st.timer,iv;cg.onclick=()=>{clearInterval(iv);t=st.timer;$("#ct").textContent=fmt(t);
+    iv=setInterval(()=>{t--;$("#ct").textContent=fmt(t);if(t<=10&&t>0)tone([880],.05);if(t<=0){clearInterval(iv);$("#ct").textContent="⏰ נגמר!";fail()}},1000)}}
+}
+function viewReward(st,fresh){
+  const n=Object.keys(S.solved).length, nx=nextOf(st.id);
+  const all=n===STATIONS.length;
+  app.innerHTML=`<div class="card"><span class="kicker">${fresh?"✦ הצלחתם! ✦":st.name}</span>
+   ${menorah(n)}
+   <p style="text-align:center">האות הסודית שלכם:</p>
+   <div class="big-letter">${st.letter}</div>
+   <p style="text-align:center">אות מספר <b>${st.pos}</b> מתוך 6</p>
+   ${all?`<button class="btn" onclick="viewArrange()">🏺 אספתם הכול! לשלב האחרון</button>`:
+   S.solved[nx.id]?`<p style="text-align:center">המשיכו לתחנה שעוד לא ביקרתם בה!</p>`:
+   `<p style="text-align:center">המשימה הבאה מחכה ליד:</p><div class="riddle">${nx.riddle}</div>`}
+   <button class="btn ghost" onclick="go()">🏠 למסך הקבוצה</button></div>`;
+}
+function viewArrange(){
+  const tiles=STATIONS.map(s=>({l:s.letter,p:s.pos})).sort(()=>Math.random()-.5);
+  let pick=[];
+  app.innerHTML=`<div class="card"><span class="kicker">✦ השלב האחרון ✦</span>${menorah(8)}
+   <h2>מילת הקוד</h2><p style="text-align:center">סדרו את האותיות לפי המספרים הקטנים כדי לגלות את מילת הקוד.</p>
+   <div class="tiles" id="slots"></div><div class="tiles" id="tl"></div><div class="msg" id="msg"></div>
+   <button class="btn ghost" id="rs">↺ מתחילים מחדש</button></div>`;
+  const draw=()=>{
+    $("#slots").innerHTML=Array.from({length:6},(_,i)=>`<div class="slot">${pick[i]?pick[i].l:""}</div>`).join("");
+    $("#tl").innerHTML=tiles.map((t,i)=>`<div class="tile ${pick.includes(t)?'used':''}" data-i="${i}">${t.l}<small>${t.p}</small></div>`).join("");
+    document.querySelectorAll(".tile").forEach(el=>el.onclick=()=>{pick.push(tiles[+el.dataset.i]);tone([660],.06);draw();
+      if(pick.length===6){if(pick.map(t=>t.l).join("")===WORD){S.done=true;save();setTimeout(viewFinal,500)}
+      else{fail();$("#msg").className="msg bad";$("#msg").textContent="לא בסדר הנכון… נסו שוב";setTimeout(()=>{pick=[];draw()},900)}}});
+  };
+  $("#rs").onclick=()=>{pick=[];draw()};draw();
+}
+function viewFinal(){
+  win();confetti();setTimeout(confetti,700);
+  const mins=Math.round((Date.now()-S.start)/60000);
+  app.innerHTML=`<div class="card"><span class="kicker">✦ נס גדול היה פה ✦</span>${menorah(8)}
+   <div class="big-letter" style="font-size:64px">חנוכיה</div>
+   <h2>הצלחתם, מכבים!</h2>
+   <p style="text-align:center">רוצו ל<b>שומר הפך</b> ואמרו לו את מילת הקוד.</p>
+   <div class="riddle">שלב אחרון לפתיחת הארגז 🔐<br>כמה ימים דלק השמן?<br>באיזה תאריך בכסלו מתחילה חנוכה?<br>כתבו את שני המספרים זה אחרי זה.</div>
+   <p class="small" style="margin-top:12px">קבוצת ${esc(S.team)} · ${mins} דקות · ${3-S.hints} רמזים</p></div>`;
+}
+function viewAdmin(){
+  const base=location.origin+location.pathname;
+  const items=[{name:"🕎 פתיחה",url:base},...STATIONS.map(s=>({name:s.emoji+" "+s.name,url:base+"?s="+s.id}))];
+  app.innerHTML=`<div class="card"><span class="kicker">מסך מדריכים</span><h2>קודי התחנות</h2>
+   <p>קוד שומרי התחנות: <b style="font-size:26px;color:var(--gold2)">${GUARD_PIN}</b></p>
+   <div class="qrgrid" id="qg"></div>
+   <button class="btn ghost" onclick="if(confirm('לאפס את המשחק במכשיר הזה?')){localStorage.removeItem(KEY);location.href=location.pathname}">↺ איפוס המשחק במכשיר הזה</button></div>`;
+  const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js";
+  s.onload=()=>{$("#qg").innerHTML=items.map(it=>{const q=qrcode(0,"M");q.addData(it.url);q.make();
+    return `<div class="qritem">${it.name}${q.createSvgTag({scalable:true,margin:2})}<a href="${it.url}">${it.url}</a></div>`}).join("")};
+  document.head.appendChild(s);
+}
+
+function fmt(t){return `${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function go(){history.replaceState(null,"",location.pathname);route()}
+
+function route(){
+  if(params.has("admin")){hud();return viewAdmin()}
+  const sid=new URLSearchParams(location.search).get("s");
+  if(!S){hud();return viewStart(sid)}
+  hud();tick();
+  if(S.done) return viewFinal();
+  sid?viewStation(byId[sid]):viewHome();
+  scrollTo(0,0);
+}
+route();
+
+/* ======== STARS & CONFETTI ======== */
+(function(){const c=$("#stars"),x=c.getContext("2d");let W,H,st=[];
+ function rs(){W=c.width=innerWidth;H=c.height=innerHeight;st=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,p:Math.random()*6}))}
+ rs();addEventListener("resize",rs);
+ (function f(t){x.clearRect(0,0,W,H);st.forEach(s=>{x.globalAlpha=.35+.65*Math.abs(Math.sin(t/900+s.p));x.fillStyle=s.r>1.4?"#f2c14e":"#cfe";x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});requestAnimationFrame(f)})(0)})();
+function confetti(){const c=$("#confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+ const cols=["#f2c14e","#38d6c8","#ff7aa8","#ffdf8a","#d9773a","#fff"];
+ const ps=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:Math.random()*-14-4,s:Math.random()*8+4,c:cols[Math.random()*6|0],r:Math.random()*6,star:Math.random()<.3}));
+ let n=0;(function f(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;
+  if(p.star){x.font=p.s*2+"px serif";x.fillText("✦",0,0)}else x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++n<120)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+</script>
+</body>
+</html>
