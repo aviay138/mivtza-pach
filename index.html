@@ -75,13 +75,13 @@ input.in:focus{box-shadow:0 0 0 4px #f2c14e44}
 
 /* HUD */
 .hud{position:fixed;bottom:0;left:0;right:0;z-index:5;background:linear-gradient(0deg,#060b26 70%,transparent);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
-.hudin{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px;
+.hudin{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:6px;
   background:#101a4ee6;border:2px solid #f2c14e77;border-radius:18px;padding:8px 12px;box-shadow:0 0 24px #38d6c833}
-.timer{font:800 24px Rubik;color:var(--gold2);min-width:78px;text-align:center;font-variant-numeric:tabular-nums}
+.timer{font:800 20px Rubik;color:var(--gold2);min-width:62px;text-align:center;font-variant-numeric:tabular-nums}
 .timer.low{color:var(--pink);animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.5}}
-.jars{display:flex;gap:6px;flex:1;justify-content:center}
-.jar{width:30px;height:38px;border-radius:10px 10px 12px 12px;border:2px solid #f2c14e66;display:grid;place-items:center;
+.jars{display:flex;gap:4px;flex:1;justify-content:center}
+.jar{width:26px;height:34px;border-radius:10px 10px 12px 12px;border:2px solid #f2c14e66;display:grid;place-items:center;
   font:400 18px "Suez One";color:#ffffff33;background:#06102e}
 .jar.on{background:radial-gradient(circle at 50% 35%,var(--gold2),var(--copper));color:#2a1300;border-color:var(--gold2);box-shadow:0 0 12px var(--gold)}
 .hints{font-weight:800;color:var(--turq);font-size:15px;white-space:nowrap}
@@ -98,11 +98,11 @@ input.in:focus{box-shadow:0 0 0 4px #f2c14e44}
 @keyframes pop{from{transform:scale(.2) rotate(-20deg);opacity:0}}
 .riddle{font-family:"Suez One";font-size:22px;text-align:center;color:var(--turq);line-height:1.5;background:#06102e;border-radius:14px;padding:14px;border:1px solid #38d6c855}
 .tiles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
-.tile{width:54px;height:64px;border-radius:14px;display:grid;place-items:center;font:400 32px "Suez One";cursor:pointer;
+.tile{width:44px;height:58px;border-radius:14px;display:grid;place-items:center;font:400 32px "Suez One";cursor:pointer;
   background:radial-gradient(circle at 50% 30%,var(--gold2),var(--copper));color:#2a1300;box-shadow:0 5px 0 #8a4318;position:relative}
 .tile small{position:absolute;top:2px;right:6px;font:800 12px Rubik}
 .tile.used{opacity:.25;pointer-events:none}
-.slot{width:54px;height:64px;border-radius:14px;border:2px dashed var(--gold);display:grid;place-items:center;font:400 32px "Suez One";color:var(--gold2)}
+.slot{width:38px;height:52px;border-radius:14px;border:2px dashed var(--gold);display:grid;place-items:center;font:400 32px "Suez One";color:var(--gold2)}
 .timerbox{font:800 54px Rubik;text-align:center;color:var(--gold2);font-variant-numeric:tabular-nums}
 .small{font-size:14px;opacity:.75;text-align:center}
 .hintbox{background:#38d6c81a;border-right:4px solid var(--turq);padding:10px 12px;border-radius:10px;font-size:17px;margin-top:10px}
@@ -134,64 +134,88 @@ input.in:focus{box-shadow:0 0 0 4px #f2c14e44}
 <script>
 /* ======== DATA ======== */
 const GUARD_PIN = "2512";          // קוד שומרי התחנות
-const GAME_MIN = 60;
-const WORD = "חנוכיה";
+const GAME_MIN = 75;
+const WORD = "סופגניות";
 const STATIONS = [
- {id:"sviv", name:"תחנת הסביבון", emoji:"🌀", letter:"ח", pos:1, type:"answer",
-  title:"הצופן האבוד",
-  html:`<p>מצאנו בתחנה <b>דף מוצפן</b> של היוונים. ידוע לנו רק ש-<b>א</b> הופכת ל-<b>ת</b>, ו-<b>ב</b> הופכת ל-<b>ש</b>.</p>
-        <ol class="steps"><li>גלו את החוק שמאחורי הצופן והשלימו את פס המפתח בדף.</li>
-        <li>חלקו ביניכם את המילים: כל אחד מפענח מילה אחת.</li>
-        <li>המסר המפוענח הוא שאלה. כתבו כאן את <b>התשובה</b> לשאלה.</li></ol>`,
-  answers:["יהודה","יהודה המכבי","יהודה המכבים"],
-  hint:"האלף-בית מתהפך: האות הראשונה מתחלפת באחרונה, השנייה בלפני-אחרונה… ג↔ר, ד↔ק.",
+ {id:"sviv", name:"תחנת הסביבון", emoji:"🌀", letter:"ס", pos:1, type:"answer", kind:"🧠 פיצוח",
+  title:"הצופן של היוונים",
+  html:`<p>היוונים שולחים הודעות סודיות בצופן מוזר. תפסנו אחת! הדף מחכה לכם בתחנה.</p>
+        <p>ידוע לנו רק ש-<b>א</b> הופכת ל-<b>ת</b>, ו-<b>ב</b> הופכת ל-<b>ש</b>. מה החוק?</p>
+        <ol class="steps"><li>גלו את החוק והשלימו יחד את פס המפתח.</li>
+        <li>כל אחד מפענח מילה אחת. אף אחד לא נשאר בחוץ!</li>
+        <li>ההודעה תגלה לכם מה לכתוב כאן.</li></ol>`,
+  answers:["ריבה"],
+  hint:"האלף-בית מתהפך: א↔ת, ב↔ש, ג↔ר, ד↔ק… ההודעה מתחילה במילה \"המילה\".",
   riddle:"אני מסתובב על רגל אחת, ועל הצדדים שלי כתוב נ, ג, ה, פ."},
- {id:"pach", name:"תחנת הפך", emoji:"🏺", letter:"נ", pos:2, type:"answer",
-  title:"יומן ההדלקות",
-  html:`<p>ארבעה ילדים הדליקו נרות בארבעה לילות, וכל אחד בצבע אחר. הדף בתחנה מכיל <b>5 רמזים</b> וטבלת חקירה.</p>
-        <ol class="steps"><li>קראו את הרמזים בקול, אחד אחרי השני.</li>
-        <li>סמנו בטבלה ✔ למה שבטוח, ו-✘ למה שבלתי אפשרי.</li>
-        <li>כתבו כאן: <b>מי הדליק את הנר האדום?</b></li></ol>`,
-  answers:["רון"],
-  hint:"התחילו מהלילות: טל ראשון, גיל אחרון. רמז 2 אומר מה הודלק בלילה השני.",
+ {id:"pach", name:"תחנת הפך", emoji:"🏺", letter:"ו", pos:2, type:"guard", kind:"🤸 תנועה",
+  title:"מבצע לייזר עם פך",
+  html:`<p>המסדרון מלא בקרני לייזר יווניות 🔴, ואתם צריכים להבריח דרכו את <b>פך השמן</b> (כוס מים מלאה).</p>
+        <ol class="steps"><li>כל הקבוצה עוברת בלי לגעת בחוטים.</li>
+        <li>הפך עובר מיד ליד, ואסור שתישפך טיפה!</li>
+        <li>נגעתם? נשפך? כולם חוזרים להתחלה 😅</li></ol>
+        <p>עברתם? שומר התחנה ילחש לכם מילה סודית.</p>`,
+  answers:["קקטוס"],
+  hint:"תכננו לפני שזזים: מי עובר ראשון ותופס את הפך בצד השני? הכי טוב שהגבוהים יעזרו לנמוכים.",
   riddle:"קטן ופשוט, אבל הספקתי לשמונה ימים."},
- {id:"pil", name:"תחנת הפיל", emoji:"🐘", letter:"ו", pos:3, type:"answer",
-  title:"הכתב הנעלם",
-  html:`<p>אלעזר החשמונאי השאיר בחדר מסר שאיש אינו רואה. רק <b style="color:#c9a0ff">אור סגול</b> יחשוף אותו.</p>
-        <ol class="steps"><li>קחו את הפנס הסגול וסרקו את החדר: קירות, רהיטים ומתחת לשולחנות.</li>
-        <li>המסר מפוצל ל-<b>3 חלקים</b>. מצאו את כולם וחברו אותם לשאלה אחת.</li>
-        <li>פתרו וכתבו כאן את התשובה.</li></ol>`,
-  answers:["44","ארבעים וארבע","ארבעים וארבעה"],
-  hint:"סופרים: 1+2+3…+8 נרות, ולא שוכחים את השמש שנדלק בכל ערב!",
-  riddle:"הייתי הנשק הענק של היוונים, ואלעזר החשמונאי נלחם בי."},
- {id:"sufg", name:"תחנת הסופגנייה", emoji:"🍩", letter:"כ", pos:4, type:"answer",
+ {id:"pil", name:"תחנת הפיל", emoji:"🐘", letter:"פ", pos:3, type:"guard", kind:"🎤 שירה",
+  title:"הלהקה של המכבים",
+  html:`<p>מחפשים את הלהקה הכי מטורפת בחנוכה! 🎸</p>
+        <ol class="steps"><li>שלפו <b>2 כרטיסי סגנון</b> מהכובע.</li>
+        <li>יש לכם 2 דקות חזרות.</li>
+        <li>הופעה! שירו את <b>"סביבון סוב סוב סוב"</b>: את הבית הראשון בסגנון הראשון, ואת השני בסגנון השני. <b>כולם שרים</b>, וחייבים צעד ריקוד אחד משותף.</li></ol>
+        <p>שומר התחנה הוא השופט. אהב? תקבלו מילה סודית.</p>`,
+  answers:["פינגווין"], timer:120,
+  hint:"אין דבר כזה מביך מדי. ככל שתגזימו, השופט יצחק יותר 😎",
+  riddle:"אני ענק, אפור, ויש לי חדק. היוונים הביאו אותי לקרב."},
+ {id:"sufg", name:"תחנת הסופגנייה", emoji:"🍩", letter:"ג", pos:4, type:"answer", kind:"🕵️ חקירה",
   title:"מי גנב את הסופגנייה?",
-  html:`<p>מישהו גנב את הסופגנייה של הכהן הגדול! 🕵️ על השולחן יש דף עם <b>6 חשודים</b> ו-<b>4 כרטיסי עדות</b>.</p>
-        <ol class="steps"><li>כל אחד מכם לוקח כרטיס עדות אחד. <b>אסור להראות אותו</b>, מותר רק להקריא.</li>
-        <li>יחד, פסלו חשודים עד שנשאר רק אחד.</li>
-        <li>כתבו כאן את שם הגנב.</li></ol>`,
+  html:`<p>שערורייה! הסופגנייה של הכהן הגדול נעלמה! 😱 על השולחן יש <b>6 חשודים מפוקפקים</b> ו-<b>4 כרטיסי עדות</b>.</p>
+        <ol class="steps"><li>כל אחד לוקח כרטיס עדות. <b>אסור להראות אותו</b>, מותר רק להקריא בקול של בלש.</li>
+        <li>פסלו יחד חשודים עד שנשאר אחד.</li>
+        <li>הקלידו את שם הגנב.</li></ol>`,
   answers:["אורי"],
-  hint:"כל עדות לבדה לא מספיקה. עברו על החשודים אחד-אחד ומחקו את מי שלא מתאים לכל ארבע העדויות.",
+  hint:"עברו על כל חשוד ושאלו: האם הוא מתאים לכל ארבע העדויות?",
   riddle:"עגולה, מתוקה וממולאת. אוכלים אותי בעיקר בחנוכה."},
- {id:"herev", name:"תחנת החרב", emoji:"⚔️", letter:"י", pos:5, type:"answer",
-  title:"המראה המכושפת",
-  html:`<p>יהודה המכבי כתב חידה <b>בכתב הפוך</b>, כדי שהיוונים לא יוכלו לקרוא אותה.</p>
-        <ol class="steps"><li>מצאו את הדף ואת המראה בתחנה.</li>
-        <li>קראו את החידה במראה. אחד מקריא, וכולם חושבים.</li>
-        <li>כתבו כאן את התשובה.</li></ol>`,
-  answers:["פך השמן","פך","פך שמן","השמן","פך של שמן"],
-  hint:"זה משהו קטן שנמצא בבית המקדש, והנס של חנוכה קרה בזכותו.",
+ {id:"herev", name:"תחנת החרב", emoji:"⚔️", letter:"נ", pos:5, type:"guard", kind:"🎭 משחק",
+  title:"פנטומימה מטורפת",
+  html:`<p>בלי מילים! רק תנועות, פרצופים וקולות מוזרים (בלי לדבר!) 🤐</p>
+        <ol class="steps"><li>שולפים כרטיס, ומישהו אחד מציג אותו.</li>
+        <li>כל השאר מנחשים.</li>
+        <li>צריך לנחש <b>6 כרטיסים ב-3 דקות</b>, ו<b>כל אחד</b> מציג לפחות פעם אחת.</li></ol>
+        <p>הצלחתם? השומר ייתן לכם מילה סודית.</p>`,
+  answers:["מלפפון"], timer:180,
+  hint:"מותר להשתמש בחברים כאביזרים: אחד מציג סופגנייה, ואחר אוכל אותה!",
   riddle:"יהודה המכבי לא יצא בלעדיי לקרב."},
- {id:"ner", name:"תחנת הנר", emoji:"🕯️", letter:"ה", pos:6, type:"answer",
+ {id:"ner", name:"תחנת הנר", emoji:"🕯️", letter:"י", pos:6, type:"answer", kind:"🔦 חיפוש",
+  title:"האותיות הזוהרות",
+  html:`<p>מישהו כתב בחדר בדיו קסם שרואים רק ב<b style="color:#c9a0ff">אור סגול</b>. 🔮</p>
+        <ol class="steps"><li>קחו את הפנס הסגול וחפשו בכל פינה: על קירות, מתחת לכיסאות ומאחורי דלתות.</li>
+        <li>יש <b>5 אותיות זוהרות</b>. מצאו את כולן!</li>
+        <li>סדרו אותן למילה של משהו מטוגן וטעים 🤤</li></ol>`,
+  answers:["לביבה","לביבות"],
+  hint:"זה מטוגן, עשוי מתפוחי אדמה, ומתחרה בסופגנייה.",
+  riddle:"אני נמס כשאני מאיר, ובחנוכה מדליקים אותי כל ערב."},
+ {id:"matbea", name:"תחנת המטבע", emoji:"🪙", letter:"ו", pos:7, type:"guard", kind:"🏗️ בנייה",
+  title:"מגדל הסופגניות",
+  html:`<p>אתגר הנדסה! בנו מגדל מכוסות, מקלות ונייר דבק שיחזיק <b>סופגנייה</b> בראשו לפחות <b>10 שניות</b>. 🍩🗼</p>
+        <ol class="steps"><li>יש לכם <b>3 דקות</b>.</li>
+        <li>הטוויסט: כל אחד בונה <b>ביד אחת בלבד</b>, והיד השנייה מאחורי הגב 🤪</li>
+        <li>המגדל צריך להגיע לפחות לגובה הברך של השומר.</li></ol>`,
+  answers:["פיגמה","פיג'מה"], timer:180,
+  hint:"בסיס רחב ויציב קודם, ורק אחר כך לגובה. ותתחלקו בתפקידים!",
+  riddle:"סבתא נותנת אותי בחנוכה, ואפשר גם לקנות אותי משוקולד."},
+ {id:"levivah", name:"תחנת הלביבה", emoji:"🥔", letter:"ת", pos:8, type:"answer", kind:"🧩 הרכבה",
   title:"התמונה השבורה",
-  html:`<p>תמונה עתיקה מבית המקדש נקרעה ל<b>חתיכות</b>, והן מפוזרות בתחנה.</p>
-        <ol class="steps"><li>מצאו את כל החלקים והרכיבו את התמונה.</li>
-        <li>בתמונה מסתתרת שאלה. התבוננו היטב בפרטים.</li>
-        <li>כתבו כאן את התשובה במספר.</li></ol>`,
-  answers:["5","חמש","חמישה","חמישי","הלילה החמישי","לילה חמישי","הנר החמישי"],
-  hint:"ספרו רק את הנרות הדולקים, אבל זכרו שהשמש הוא לא נר של לילה!",
-  riddle:"אני נמס כשאני מאיר, ובחנוכה מדליקים אותי כל ערב."}
+  html:`<p>אוי לא! הפיל של היוונים דרך על תמונה חשובה, והיא נקרעה ל-<b>12 חתיכות</b> שהתפזרו בתחנה. 🐘💥</p>
+        <ol class="steps"><li>מצאו את כל החתיכות.</li>
+        <li>הרכיבו את התמונה ביחד.</li>
+        <li>התמונה תגלה לכם את המילה הסודית.</li></ol>`,
+  answers:["בננה"],
+  hint:"התחילו מהפינות ומהשוליים, ואחר כך מלאו את האמצע.",
+  riddle:"אני מטוגנת, עשויה מתפוחי אדמה, ומתחרה בסופגנייה."}
 ];
+const FAILS=["לא בדיוק… היוונים צוחקים עליכם 😜","כמעט! אפילו הסביבון מסתחרר מזה 🌀","אופס! הפיל התעייף מלחכות 🐘","לא… אבל זה היה ניסיון אמיץ 💪","הסופגנייה מאוכזבת. נסו שוב 🍩"];
+const WINS=["אש! 🔥","מכבים אמיתיים! ⚔️","נס גדול היה פה! ✨","היוונים בורחים! 🏃‍♂️","עוד נר דולק! 🕯️"];
 const byId = Object.fromEntries(STATIONS.map(s=>[s.id,s]));
 const nextOf = id => STATIONS[(STATIONS.findIndex(s=>s.id===id)+1)%STATIONS.length];
 
@@ -258,8 +282,8 @@ function viewStart(stationAfter){
   app.innerHTML=`<div class="card"><span class="kicker">✦ שידור דחוף ✦</span>
    ${menorah(0)}
    <p>היוונים פלשו לבניין וטימאו את כל השמן. נשאר רק <b>פך אחד</b>, והוא מוחבא כאן!</p>
-   <p>אספו <b>6 אותיות סודיות</b> מ-6 תחנות. כל תחנה היא משימה, וכל משימה מדליקה נר.</p>
-   <p>יש לכם <b>60 דקות</b> עד שהמנורה כבה. ⏳</p>
+   <p>יש <b>8 תחנות</b> כמו 8 נרות: שירה, תנועה, משחק, חקירה ובנייה. כל משימה מדליקה נר ונותנת אות סודית.</p><p>עובדים <b>ביחד</b>! אף משימה לא אפשרית לבד 🤝</p>
+   <p>יש לכם <b>75 דקות</b> עד שהשמן נגמר. ⏳</p>
    <input class="in" id="team" placeholder="שם הקבוצה שלכם" maxlength="24">
    <button class="btn" id="go">🔥 מתחילים!</button></div>`;
   $("#go").onclick=()=>{const t=$("#team").value.trim();if(!t){$("#team").classList.add("shake");setTimeout(()=>$("#team").classList.remove("shake"),400);return}
@@ -270,7 +294,7 @@ function viewHome(){
   if(n===STATIONS.length) return viewArrange();
   app.innerHTML=`<div class="card"><span class="kicker">קבוצת ${esc(S.team)}</span>
    ${menorah(n)}
-   <h2>${n===0?"יוצאים לדרך!":`הדלקתם ${n} מתוך 6`}</h2>
+   <h2>${n===0?"יוצאים לדרך!":`הדלקתם ${n} מתוך 8`}</h2>
    <p style="text-align:center">חפשו בבניין את שלטי התחנות וסרקו את קוד ה-QR עם המצלמה.</p>
    ${n===0?`<p class="small">את החידה לתחנה הראשונה תקבלו מהמדריך</p>`:""}
    ${lastRiddle()}</div>`;
@@ -284,19 +308,19 @@ function viewStation(st){
   if(!st) return viewHome();
   if(S.solved[st.id]) return viewReward(st,false);
   const isGuard=st.type==="guard";
-  app.innerHTML=`<div class="card"><span class="kicker">${st.name}</span>
+  app.innerHTML=`<div class="card"><span class="kicker">${st.name} · ${st.kind}</span>
    <span class="emoji">${st.emoji}</span><h2>${st.title}</h2>${st.html}
    ${st.timer?`<div class="timerbox" id="ct">${fmt(st.timer)}</div><button class="btn pink" id="ctgo">⏱️ הפעילו שעון</button>`:""}
-   <div style="margin-top:14px"><input class="in" id="ans" ${isGuard?'inputmode="numeric" type="password"':''} placeholder="${isGuard?'🔒 קוד שומר התחנה':'✍️ התשובה שלכם'}">
-   <button class="btn" id="check">${isGuard?'אישור השומר':'בדיקה'}</button>
+   <div style="margin-top:14px"><input class="in" id="ans" placeholder="${isGuard?'🔑 המילה הסודית מהשומר':'✍️ התשובה שלכם'}">
+   <button class="btn" id="check">בדיקה ✨</button>
    <div class="msg" id="msg"></div></div>
    ${S.hintSeen[st.id]?`<div class="hintbox">💡 ${st.hint}</div>`:`<button class="btn ghost" id="hint">💡 צריכים רמז? (נשארו ${S.hints})</button>`}
    <button class="btn ghost" onclick="go()">🏠 למסך הקבוצה</button></div>`;
   const check=()=>{
     const v=norm($("#ans").value);
-    const ok= v===GUARD_PIN || (!isGuard && st.answers.some(a=>norm(a)===v));
+    const ok= v===GUARD_PIN || st.answers.some(a=>norm(a)===v);
     if(ok){S.solved[st.id]=Date.now();S.last=st.id;save();win();confetti();hud();viewReward(st,true)}
-    else{fail();$("#msg").className="msg bad";$("#msg").textContent=isGuard?"קוד שגוי 🔒":"לא בדיוק… נסו שוב! 🤔";
+    else{fail();$("#msg").className="msg bad";$("#msg").textContent=FAILS[Math.random()*FAILS.length|0];
       $("#ans").classList.add("shake");setTimeout(()=>$("#ans").classList.remove("shake"),400)}
   };
   $("#check").onclick=check;$("#ans").onkeydown=e=>{if(e.key==="Enter")check()};
@@ -308,11 +332,11 @@ function viewStation(st){
 function viewReward(st,fresh){
   const n=Object.keys(S.solved).length, nx=nextOf(st.id);
   const all=n===STATIONS.length;
-  app.innerHTML=`<div class="card"><span class="kicker">${fresh?"✦ הצלחתם! ✦":st.name}</span>
+  app.innerHTML=`<div class="card"><span class="kicker">${fresh?WINS[Math.random()*WINS.length|0]:st.name}</span>
    ${menorah(n)}
    <p style="text-align:center">האות הסודית שלכם:</p>
    <div class="big-letter">${st.letter}</div>
-   <p style="text-align:center">אות מספר <b>${st.pos}</b> מתוך 6</p>
+   <p style="text-align:center">אות מספר <b>${st.pos}</b> מתוך 8</p>
    ${all?`<button class="btn" onclick="viewArrange()">🏺 אספתם הכול! לשלב האחרון</button>`:
    S.solved[nx.id]?`<p style="text-align:center">המשיכו לתחנה שעוד לא ביקרתם בה!</p>`:
    `<p style="text-align:center">המשימה הבאה מחכה ליד:</p><div class="riddle">${nx.riddle}</div>`}
@@ -326,10 +350,10 @@ function viewArrange(){
    <div class="tiles" id="slots"></div><div class="tiles" id="tl"></div><div class="msg" id="msg"></div>
    <button class="btn ghost" id="rs">↺ מתחילים מחדש</button></div>`;
   const draw=()=>{
-    $("#slots").innerHTML=Array.from({length:6},(_,i)=>`<div class="slot">${pick[i]?pick[i].l:""}</div>`).join("");
+    $("#slots").innerHTML=Array.from({length:8},(_,i)=>`<div class="slot">${pick[i]?pick[i].l:""}</div>`).join("");
     $("#tl").innerHTML=tiles.map((t,i)=>`<div class="tile ${pick.includes(t)?'used':''}" data-i="${i}">${t.l}<small>${t.p}</small></div>`).join("");
     document.querySelectorAll(".tile").forEach(el=>el.onclick=()=>{pick.push(tiles[+el.dataset.i]);tone([660],.06);draw();
-      if(pick.length===6){if(pick.map(t=>t.l).join("")===WORD){S.done=true;save();setTimeout(viewFinal,500)}
+      if(pick.length===8){if(pick.map(t=>t.l).join("")===WORD){S.done=true;save();setTimeout(viewFinal,500)}
       else{fail();$("#msg").className="msg bad";$("#msg").textContent="לא בסדר הנכון… נסו שוב";setTimeout(()=>{pick=[];draw()},900)}}});
   };
   $("#rs").onclick=()=>{pick=[];draw()};draw();
@@ -338,9 +362,9 @@ function viewFinal(){
   win();confetti();setTimeout(confetti,700);
   const mins=Math.round((Date.now()-S.start)/60000);
   app.innerHTML=`<div class="card"><span class="kicker">✦ נס גדול היה פה ✦</span>${menorah(8)}
-   <div class="big-letter" style="font-size:64px">חנוכיה</div>
+   <div class="big-letter" style="font-size:58px">סופגניות</div>
    <h2>הצלחתם, מכבים!</h2>
-   <p style="text-align:center">רוצו ל<b>שומר הפך</b> ואמרו לו את מילת הקוד.</p>
+   <p style="text-align:center">רוצו ל<b>שומר הפך</b> וצעקו את מילת הקוד בקול, <b>כל הקבוצה ביחד</b>! 📣</p>
    <div class="riddle">שלב אחרון לפתיחת הארגז 🔐<br>כמה ימים דלק השמן?<br>באיזה תאריך בכסלו מתחילה חנוכה?<br>כתבו את שני המספרים זה אחרי זה.</div>
    <p class="small" style="margin-top:12px">קבוצת ${esc(S.team)} · ${mins} דקות · ${3-S.hints} רמזים</p></div>`;
 }
@@ -348,7 +372,8 @@ function viewAdmin(){
   const base=location.origin+location.pathname;
   const items=[{name:"🕎 פתיחה",url:base},...STATIONS.map(s=>({name:s.emoji+" "+s.name,url:base+"?s="+s.id}))];
   app.innerHTML=`<div class="card"><span class="kicker">מסך מדריכים</span><h2>קודי התחנות</h2>
-   <p>קוד שומרי התחנות: <b style="font-size:26px;color:var(--gold2)">${GUARD_PIN}</b></p>
+   <p>קוד-על שפותח כל תחנה: <b style="font-size:26px;color:var(--gold2)">${GUARD_PIN}</b></p>
+   <p>המילים הסודיות של השומרים:<br>${STATIONS.filter(s=>s.type==="guard").map(s=>`${s.emoji} ${s.name}: <b>${s.answers[0]}</b>`).join("<br>")}</p>
    <div class="qrgrid" id="qg"></div>
    <button class="btn ghost" onclick="if(confirm('לאפס את המשחק במכשיר הזה?')){localStorage.removeItem(KEY);location.href=location.pathname}">↺ איפוס המשחק במכשיר הזה</button></div>`;
   const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js";
