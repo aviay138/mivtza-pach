@@ -224,7 +224,9 @@ const KEY="pach-v1";
 let S = load();
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function newGame(team){S={team,start:Date.now(),solved:{},hints:3,hintSeen:{},done:false};save()}
+function newGame(team,startIdx=0){S={team,startIdx,start:Date.now(),solved:{},hints:3,hintSeen:{},done:false};save()}
+// the station this team must do now (order is enforced: circular from the team's start)
+function expected(){for(let k=0;k<STATIONS.length;k++){const st=STATIONS[((S.startIdx||0)+k)%STATIONS.length];if(!S.solved[st.id])return st}return null}
 
 const norm = s => (s||"").replace(/[ךםןףץ]/g,c=>({"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"}[c])).replace(/[^א-ת0-9]/g,"");
 const $ = s => document.querySelector(s);
@@ -285,9 +287,15 @@ function viewStart(stationAfter){
    <p>יש <b>8 תחנות</b> כמו 8 נרות: שירה, תנועה, משחק, חקירה ובנייה. כל משימה מדליקה נר ונותנת אות סודית.</p><p>עובדים <b>ביחד</b>! אף משימה לא אפשרית לבד 🤝</p>
    <p>יש לכם <b>75 דקות</b> עד שהשמן נגמר. ⏳</p>
    <input class="in" id="team" placeholder="שם הקבוצה שלכם" maxlength="24">
+   <p style="text-align:center;margin-top:14px">מה מספר הקבוצה שלכם? <span class="small">(מהמדריך)</span></p>
+   <div class="tiles" id="tnum">${STATIONS.map((_,i)=>`<div class="tile" style="width:40px;height:44px;font-size:22px" data-i="${i}">${i+1}</div>`).join("")}</div>
    <button class="btn" id="go">🔥 מתחילים!</button></div>`;
-  $("#go").onclick=()=>{const t=$("#team").value.trim();if(!t){$("#team").classList.add("shake");setTimeout(()=>$("#team")?.classList.remove("shake"),400);return}
-    newGame(t);win();hud();tick();stationAfter?viewStation(byId[stationAfter]):viewHome()};
+  let tn=null;document.querySelectorAll("#tnum .tile").forEach(el=>el.onclick=()=>{tn=+el.dataset.i;tone([660],.06);
+    document.querySelectorAll("#tnum .tile").forEach(x=>x.style.opacity=x===el?1:.35)});
+  $("#go").onclick=()=>{const t=$("#team").value.trim();
+    if(tn===null){$("#tnum").classList.add("shake");setTimeout(()=>$("#tnum")?.classList.remove("shake"),400);return}
+    if(!t){$("#team").classList.add("shake");setTimeout(()=>$("#team")?.classList.remove("shake"),400);return}
+    newGame(t,tn);win();hud();tick();stationAfter?viewStation(byId[stationAfter]):viewHome()};
 }
 function viewHome(){
   const n=Object.keys(S.solved).length;
@@ -296,8 +304,7 @@ function viewHome(){
    ${menorah(n)}
    <h2>${n===0?"יוצאים לדרך!":`הדלקתם ${n} מתוך 8`}</h2>
    <p style="text-align:center">חפשו בבניין את שלטי התחנות וסרקו את קוד ה-QR עם המצלמה.</p>
-   ${n===0?`<p class="small">את החידה לתחנה הראשונה תקבלו מהמדריך</p>`:""}
-   ${lastRiddle()}
+   ${expected()?`<p style="text-align:center">התחנה הבאה שלכם מחכה ליד:</p><div class="riddle">${expected().riddle}</div>`:""}
    <button class="btn ghost" style="margin-top:22px;font-size:14px;opacity:.75" onclick="resetGame()">🔄 משחק חדש / החלפת קבוצה</button></div>`;
 }
 function lastRiddle(){
@@ -308,6 +315,8 @@ function lastRiddle(){
 function viewStation(st){
   if(!st) return viewHome();
   if(S.solved[st.id]) return viewReward(st,false);
+  const exp=expected();
+  if(exp && exp.id!==st.id && !params.has("tour") && !S.unlocked?.[st.id]) return viewLocked(st,exp);
   const isGuard=st.type==="guard";
   app.innerHTML=`<div class="card"><span class="kicker">${st.name} · ${st.kind}</span>
    <span class="emoji">${st.emoji}</span><h2>${st.title}</h2>${st.html}
@@ -331,7 +340,7 @@ function viewStation(st){
     iv=setInterval(()=>{t--;$("#ct").textContent=fmt(t);if(t<=10&&t>0)tone([880],.05);if(t<=0){clearInterval(iv);$("#ct").textContent="⏰ נגמר!";fail()}},1000)}}
 }
 function viewReward(st,fresh){
-  const n=Object.keys(S.solved).length, nx=nextOf(st.id);
+  const n=Object.keys(S.solved).length, nx=expected()||nextOf(st.id);
   const all=n===STATIONS.length;
   app.innerHTML=`<div class="card"><span class="kicker">${fresh?WINS[Math.random()*WINS.length|0]:st.name}</span>
    ${menorah(n)}
@@ -339,9 +348,21 @@ function viewReward(st,fresh){
    <div class="big-letter">${st.letter}</div>
    <p style="text-align:center">אות מספר <b>${st.pos}</b> מתוך 8</p>
    ${all?`<button class="btn" onclick="viewArrange()">🏺 אספתם הכול! לשלב האחרון</button>`:
-   S.solved[nx.id]?`<p style="text-align:center">המשיכו לתחנה שעוד לא ביקרתם בה!</p>`:
    `<p style="text-align:center">המשימה הבאה מחכה ליד:</p><div class="riddle">${nx.riddle}</div>`}
    <button class="btn ghost" onclick="go()">🏠 למסך הקבוצה</button></div>`;
+}
+function viewLocked(st,exp){
+  fail();
+  const jokes=["היוונים חסמו את התחנה הזו… בינתיים 😏","לאט לאט, מכבים! יש סדר בנס 🕯️","הפיל יושב על הקוד הזה ולא זז 🐘","אפילו יהודה המכבי הלך לפי המפה ⚔️"];
+  app.innerHTML=`<div class="card"><span class="kicker">${st.name}</span>
+   <span class="emoji">🔒</span><h2>אופס! קפצתם קדימה</h2>
+   <p style="text-align:center">${jokes[Math.random()*jokes.length|0]}</p>
+   <p style="text-align:center">התחנה הזו עוד נעולה בשבילכם. המשימה שלכם עכשיו מחכה ליד:</p>
+   <div class="riddle">${exp.riddle}</div>
+   <details style="margin-top:16px"><summary class="small" style="cursor:pointer">🔑 פתיחה על ידי מדריך</summary>
+   <input class="in" id="ov" inputmode="numeric" placeholder="קוד מדריך" style="margin-top:8px"><button class="btn ghost" id="ovb">פתיחה</button></details>
+   <button class="btn ghost" onclick="go()">🏠 למסך הקבוצה</button></div>`;
+  $("#ovb").onclick=()=>{if(norm($("#ov").value)===GUARD_PIN){S.unlocked=S.unlocked||{};S.unlocked[st.id]=1;save();viewStation(st)}else{fail();$("#ov").classList.add("shake")}};
 }
 function viewArrange(){
   const tiles=STATIONS.map(s=>({l:s.letter,p:s.pos})).sort(()=>Math.random()-.5);
@@ -378,7 +399,7 @@ function viewAdmin(){
    <p>המילים הסודיות של השומרים:<br>${STATIONS.filter(s=>s.type==="guard").map(s=>`${s.emoji} ${s.name}: <b>${s.answers[0]}</b>`).join("<br>")}</p>
    <h3 style="color:var(--gold2);margin-top:14px">🧭 סיור מדריך</h3>
    <p class="small" style="text-align:right">לוחצים על תחנה כדי לראות אותה כמו שהילדים רואים. התשובה כתובה ליד כל תחנה.</p>
-   ${STATIONS.map(s=>`<a class="btn ghost" style="text-decoration:none;text-align:right" href="?s=${s.id}" onclick="ensureDemo()">${s.emoji} ${s.name}: ${s.title} · <b style="color:var(--gold2)">${s.answers[0]}</b></a>`).join("")}
+   ${STATIONS.map(s=>`<a class="btn ghost" style="text-decoration:none;text-align:right" href="?s=${s.id}&tour=1" onclick="ensureDemo()">${s.emoji} ${s.name}: ${s.title} · <b style="color:var(--gold2)">${s.answers[0]}</b></a>`).join("")}
    <a class="btn ghost" style="text-decoration:none" href="?final" onclick="ensureDemo()">🏆 מסך הסיום</a>
    <h3 style="color:var(--gold2);margin-top:14px">קודי QR</h3>
    <div class="qrgrid" id="qg"></div>
