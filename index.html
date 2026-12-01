@@ -374,6 +374,11 @@ function viewAdmin(){
   app.innerHTML=`<div class="card"><span class="kicker">מסך מדריכים</span><h2>קודי התחנות</h2>
    <p>קוד-על שפותח כל תחנה: <b style="font-size:26px;color:var(--gold2)">${GUARD_PIN}</b></p>
    <p>המילים הסודיות של השומרים:<br>${STATIONS.filter(s=>s.type==="guard").map(s=>`${s.emoji} ${s.name}: <b>${s.answers[0]}</b>`).join("<br>")}</p>
+   <h3 style="color:var(--gold2);margin-top:14px">🧭 סיור מדריך</h3>
+   <p class="small" style="text-align:right">לוחצים על תחנה כדי לראות אותה כמו שהילדים רואים. התשובה כתובה ליד כל תחנה.</p>
+   ${STATIONS.map(s=>`<a class="btn ghost" style="text-decoration:none;text-align:right" href="?s=${s.id}" onclick="ensureDemo()">${s.emoji} ${s.name}: ${s.title} · <b style="color:var(--gold2)">${s.answers[0]}</b></a>`).join("")}
+   <a class="btn ghost" style="text-decoration:none" href="?final" onclick="ensureDemo()">🏆 מסך הסיום</a>
+   <h3 style="color:var(--gold2);margin-top:14px">קודי QR</h3>
    <div class="qrgrid" id="qg"></div>
    <button class="btn ghost" onclick="if(confirm('לאפס את המשחק במכשיר הזה?')){localStorage.removeItem(KEY);location.href=location.pathname}">↺ איפוס המשחק במכשיר הזה</button></div>`;
   const s=document.createElement("script");s.src="qrcode.js";
@@ -382,12 +387,14 @@ function viewAdmin(){
   document.head.appendChild(s);
 }
 
+function ensureDemo(){if(!S){newGame("מדריכים 🧭")}}
 function fmt(t){return `${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`}
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function go(){history.replaceState(null,"",location.pathname);route()}
 
 function route(){
   if(params.has("admin")){hud();return viewAdmin()}
+  if(params.has("final")){if(!S)newGame("מדריכים 🧭");hud();tick();return viewFinal()}
   const sid=new URLSearchParams(location.search).get("s");
   if(!S){hud();return viewStart(sid)}
   hud();tick();
